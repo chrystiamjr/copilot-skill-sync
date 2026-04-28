@@ -19,7 +19,7 @@ repos:
     hooks:
       - id: pytest
         name: pytest
-        entry: pytest tests/ -q
+        entry: .venv/bin/pytest tests/ -q
         language: system
         pass_filenames: false
         stages: [pre-push]
