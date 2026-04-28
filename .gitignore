@@ -1,0 +1,40 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pdb
+
+# ── Virtual environments ───────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+
+# ── Build & packaging ─────────────────────────────────────────────────────────
+dist/
+build/
+*.egg-info/
+
+# ── PyInstaller ───────────────────────────────────────────────────────────────
+*.spec
+
+# ── Test & lint caches ────────────────────────────────────────────────────────
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# ── IDE & editors ─────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── AI runtime local data (never commit user secrets or prompts) ───────────────
+.claude/
+.copilot/

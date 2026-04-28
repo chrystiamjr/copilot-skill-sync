@@ -1,0 +1,52 @@
+name: Build Matrix
+
+on:
+  workflow_call:
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: macos-14
+            platform: macos-arm64
+            binary: copilot-skill-sync
+          - os: macos-13
+            platform: macos-x86_64
+            binary: copilot-skill-sync
+          - os: ubuntu-22.04
+            platform: linux-x86_64
+            binary: copilot-skill-sync
+          - os: windows-latest
+            platform: windows-x64
+            binary: copilot-skill-sync.exe
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - run: pip install -e . pyinstaller
+
+      - run: pyinstaller --onefile --name copilot-skill-sync src/copilot_skill_sync/__main__.py
+
+      - name: Smoke test
+        run: ./dist/${{ matrix.binary }} --help
+        shell: bash
+
+      - name: Rename binary with platform suffix
+        run: |
+          src="dist/${{ matrix.binary }}"
+          dst="dist/copilot-skill-sync-${{ matrix.platform }}${{ matrix.platform == 'windows-x64' && '.exe' || '' }}"
+          mv "$src" "$dst"
+        shell: bash
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: copilot-skill-sync-${{ matrix.platform }}
+          path: dist/copilot-skill-sync-${{ matrix.platform }}*

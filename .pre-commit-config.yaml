@@ -1,0 +1,25 @@
+repos:
+  # Lint staged Python files before each commit
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.11.0
+    hooks:
+      - id: ruff
+        args: [--fix]
+        stages: [pre-commit]
+
+  # Validate conventional commit message format: type(scope): description
+  - repo: https://github.com/commitizen-tools/commitizen
+    rev: v4.6.0
+    hooks:
+      - id: commitizen
+        stages: [commit-msg]
+
+  # Run tests before push to catch regressions early
+  - repo: local
+    hooks:
+      - id: pytest
+        name: pytest
+        entry: pytest tests/ -q
+        language: system
+        pass_filenames: false
+        stages: [pre-push]

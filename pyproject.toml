@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "copilot-skill-sync"
+version = "0.1.0"
+description = "Sync AI runtime skills/commands into ~/.copilot/skills/"
+requires-python = ">=3.13"
+dependencies = [
+    "typer>=0.12",
+    "tomli-w>=1.0",
+]
+
+[project.scripts]
+copilot-skill-sync = "copilot_skill_sync.cli:app"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.4",
+    "commitizen>=3",
+    "pre-commit>=3",
+    "python-semantic-release>=9",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+
+# Used for commit-msg validation only — do not run cz bump (PSR manages versioning)
+[tool.commitizen]
+name = "cz_conventional_commits"
+tag_format = "v$version"
+
+[tool.semantic_release]
+version_toml = ["pyproject.toml:project.version"]
+version_variables = ["src/copilot_skill_sync/__init__.py:__version__"]
+branch = "master"
+changelog_file = "CHANGELOG.md"
+tag_format = "v{version}"
+upload_to_vcs_release = false
+commit_message = "chore(release): v{version} [skip ci]"
+
+[tool.semantic_release.commit_parser_options]
+minor_tags = ["feat"]
+patch_tags = ["fix", "perf", "refactor", "chore", "build", "test", "style"]
