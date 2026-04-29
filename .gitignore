@@ -37,4 +37,5 @@ Thumbs.db
 
 # ── AI runtime local data (never commit user secrets or prompts) ───────────────
 .claude/
+.codex/
 .copilot/
