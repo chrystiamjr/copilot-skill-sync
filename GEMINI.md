@@ -1,0 +1,1 @@
+Read and use @AGENTS.md
