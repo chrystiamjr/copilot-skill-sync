@@ -8,6 +8,7 @@ on:
 jobs:
   version:
     runs-on: ubuntu-latest
+    environment: Envolvo Systems
     permissions:
       contents: write
 
