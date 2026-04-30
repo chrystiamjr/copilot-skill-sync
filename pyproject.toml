@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "copilot-skill-sync"
-version = "0.1.0"
+version = "1.0.0"
 description = "Sync AI runtime skills/commands into ~/.copilot/skills/"
 requires-python = ">=3.13"
 dependencies = [
